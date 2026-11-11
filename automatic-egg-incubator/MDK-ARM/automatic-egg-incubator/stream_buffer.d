@@ -1,0 +1,14 @@
+automatic-egg-incubator\stream_buffer.o: ../Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c
+automatic-egg-incubator\stream_buffer.o: E:\KELI_V5\ARM\ARMCC\Bin\..\include\stdint.h
+automatic-egg-incubator\stream_buffer.o: E:\KELI_V5\ARM\ARMCC\Bin\..\include\string.h
+automatic-egg-incubator\stream_buffer.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h
+automatic-egg-incubator\stream_buffer.o: E:\KELI_V5\ARM\ARMCC\Bin\..\include\stddef.h
+automatic-egg-incubator\stream_buffer.o: ../Core/Inc/FreeRTOSConfig.h
+automatic-egg-incubator\stream_buffer.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/projdefs.h
+automatic-egg-incubator\stream_buffer.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/portable.h
+automatic-egg-incubator\stream_buffer.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/deprecated_definitions.h
+automatic-egg-incubator\stream_buffer.o: ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM3/portmacro.h
+automatic-egg-incubator\stream_buffer.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/mpu_wrappers.h
+automatic-egg-incubator\stream_buffer.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/task.h
+automatic-egg-incubator\stream_buffer.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/list.h
+automatic-egg-incubator\stream_buffer.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/stream_buffer.h
