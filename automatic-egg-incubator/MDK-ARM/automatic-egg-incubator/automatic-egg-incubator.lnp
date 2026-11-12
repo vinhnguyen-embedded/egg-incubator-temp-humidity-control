@@ -30,6 +30,12 @@
 "automatic-egg-incubator\cmsis_os2.o"
 "automatic-egg-incubator\heap_4.o"
 "automatic-egg-incubator\port.o"
+"automatic-egg-incubator\actuator.o"
+"automatic-egg-incubator\buzzer.o"
+"automatic-egg-incubator\key_pad.o"
+"automatic-egg-incubator\lcd_i2c.o"
+"automatic-egg-incubator\ptc.o"
+"automatic-egg-incubator\sht_30.o"
 --library_type=microlib --strict --scatter "automatic-egg-incubator\automatic-egg-incubator.sct"
 --summary_stderr --info summarysizes --map --xref --callgraph --symbols
 --info sizes --info totals --info unused --info veneers

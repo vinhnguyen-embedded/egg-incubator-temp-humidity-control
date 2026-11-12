@@ -37,3 +37,9 @@ automatic-egg-incubator\main.o: ../Middlewares/Third_Party/FreeRTOS/Source/inclu
 automatic-egg-incubator\main.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/deprecated_definitions.h
 automatic-egg-incubator\main.o: ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM3/portmacro.h
 automatic-egg-incubator\main.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/mpu_wrappers.h
+automatic-egg-incubator\main.o: ..\MyDrivers\Inc\actuator.h
+automatic-egg-incubator\main.o: ..\MyDrivers\Inc\buzzer.h
+automatic-egg-incubator\main.o: ..\MyDrivers\Inc\key_pad.h
+automatic-egg-incubator\main.o: ..\MyDrivers\Inc\lcd_i2c.h
+automatic-egg-incubator\main.o: ..\MyDrivers\Inc\PTC.h
+automatic-egg-incubator\main.o: ..\MyDrivers\Inc\sht_30.h
