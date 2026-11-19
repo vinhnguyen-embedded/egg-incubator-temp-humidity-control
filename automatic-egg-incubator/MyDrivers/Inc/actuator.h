@@ -24,6 +24,8 @@ void HumLED_On(void);
 void HumLED_Off(void);
 void HumLED_Toggle(void);
 
+void Fan_Toggle(void);
+void Humidifier_Toggle(void);
 #endif
 
 

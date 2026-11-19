@@ -1,0 +1,11 @@
+automatic-egg-incubator\app_tasks.o: ..\Core\Src\app_tasks.c
+automatic-egg-incubator\app_tasks.o: ../Core/Inc/app_tasks.h
+automatic-egg-incubator\app_tasks.o: E:\KELI_V5\ARM\ARMCC\Bin\..\include\stdbool.h
+automatic-egg-incubator\app_tasks.o: ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.h
+automatic-egg-incubator\app_tasks.o: E:\KELI_V5\ARM\ARMCC\Bin\..\include\stdint.h
+automatic-egg-incubator\app_tasks.o: E:\KELI_V5\ARM\ARMCC\Bin\..\include\stddef.h
+automatic-egg-incubator\app_tasks.o: ../Core/Inc/app_types.h
+automatic-egg-incubator\app_tasks.o: ../Core/Inc/sensor_task.h
+automatic-egg-incubator\app_tasks.o: ../Core/Inc/keypad_task.h
+automatic-egg-incubator\app_tasks.o: ../Core/Inc/control_task.h
+automatic-egg-incubator\app_tasks.o: ../Core/Inc/lcd_task.h

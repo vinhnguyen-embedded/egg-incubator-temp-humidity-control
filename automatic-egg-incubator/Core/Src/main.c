@@ -20,31 +20,19 @@
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
 #include "cmsis_os.h"
-
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-#include "actuator.h"
-#include "buzzer.h"
-#include "key_pad.h"
-#include "lcd_i2c.h"
-#include "PTC.h"
-#include "sht_30.h"
+#include "app_tasks.h"
 /* USER CODE END Includes */
-
 /* Private typedef -----------------------------------------------------------*/
 /* USER CODE BEGIN PTD */
-
 /* USER CODE END PTD */
-
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
 /* USER CODE END PD */
-
 /* Private macro -------------------------------------------------------------*/
 /* USER CODE BEGIN PM */
-
 /* USER CODE END PM */
-
 /* Private variables ---------------------------------------------------------*/
 I2C_HandleTypeDef hi2c1;
 I2C_HandleTypeDef hi2c2;
@@ -113,11 +101,10 @@ int main(void)
   MX_TIM1_Init();
   MX_TIM3_Init();
   /* USER CODE BEGIN 2 */
-
   /* USER CODE END 2 */
 
   /* Init scheduler */
-  //osKernelInitialize();
+  osKernelInitialize();
 
   /* USER CODE BEGIN RTOS_MUTEX */
   /* add mutexes, ... */
@@ -137,56 +124,32 @@ int main(void)
 
   /* Create the thread(s) */
   /* creation of defaultTask */
-  //defaultTaskHandle = osThreadNew(StartDefaultTask, NULL, &defaultTask_attributes);
-
+  defaultTaskHandle = osThreadNew(StartDefaultTask, NULL, &defaultTask_attributes);
+	
   /* USER CODE BEGIN RTOS_THREADS */
   /* add threads, ... */
+	if (!App_Tasks_Init())
+    {
+        Error_Handler();
+    }
   /* USER CODE END RTOS_THREADS */
-
+	
   /* Start scheduler */
-  //osKernelStart();
+  osKernelStart();
 
   /* We should never get here as control is now taken by the scheduler */
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
-	Actuator_Init();
-	Buzzer_Init();
-	LCD_Init();
-	PTC_Init();
-	
+
 	// Test drivers
 
-	TempLED_On();
-	HumLED_On();
-	Fan_On();
-	Humidifier_On();
-	PTC_SetDuty(50);
-	
 
-	sht30_data data_sht;
-	char key[2] = "\0";
   while (1)
   {
     /* USER CODE END WHILE */
 		
-		if(SHT30_Receive(&data_sht) == SHT_OK)
-		{
-				LCD_SetCursor(0,0);
-				LCD_SendString("T: ");
-				LCD_SendFloat1(data_sht.temperature);
-				LCD_SendString("  auto");
-				LCD_SetCursor(1,0);
-				LCD_SendString("H: ");
-				LCD_SendFloat1(data_sht.humidity);
-				LCD_SendString("  mode");
-		}
-		key[0] = Keypad_GetKey();
-		if(key[0] != '\0')
-		{
-				LCD_SetCursor(0, 15);
-				LCD_SendString(key);
-		}
-		HAL_Delay(50);
+
+
     /* USER CODE BEGIN 3 */
   }
   /* USER CODE END 3 */

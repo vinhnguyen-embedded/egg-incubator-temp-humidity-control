@@ -15,4 +15,6 @@ void LCD_SendNumber(int number);
 
 void LCD_Clear(void);
 
+void LCD_SendFloat(float number, uint8_t decimal);
+
 #endif
