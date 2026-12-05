@@ -28,8 +28,8 @@ static uint8_t Keypad_Debounce(uint8_t col)
     // Ki?m tra l?n d?u: có nh?n phím không?
     if (HAL_GPIO_ReadPin(colPort[col], colPin[col]) == GPIO_PIN_RESET)
     {
-        // Ch?ng d?i 20ms
-        HAL_Delay(20);
+        // Ch?ng d?i 10ms
+        HAL_Delay(10);
 
         // Ki?m tra l?n th? hai
         if (HAL_GPIO_ReadPin(colPort[col], colPin[col]) == GPIO_PIN_RESET)

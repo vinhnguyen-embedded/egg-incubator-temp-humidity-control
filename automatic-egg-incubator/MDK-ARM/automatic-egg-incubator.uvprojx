@@ -451,6 +451,66 @@
               <FileType>1</FileType>
               <FilePath>../Core/Src/stm32f1xx_hal_timebase_tim.c</FilePath>
             </File>
+            <File>
+              <FileName>app_tasks.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Core\Src\app_tasks.c</FilePath>
+            </File>
+            <File>
+              <FileName>control_task.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Core\Src\control_task.c</FilePath>
+            </File>
+            <File>
+              <FileName>keypad_task.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Core\Src\keypad_task.c</FilePath>
+            </File>
+            <File>
+              <FileName>lcd_task.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Core\Src\lcd_task.c</FilePath>
+            </File>
+            <File>
+              <FileName>sensor_task.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Core\Src\sensor_task.c</FilePath>
+            </File>
+            <File>
+              <FileName>app_tasks.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\Core\Inc\app_tasks.h</FilePath>
+            </File>
+            <File>
+              <FileName>app_types.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\Core\Inc\app_types.h</FilePath>
+            </File>
+            <File>
+              <FileName>control_task.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\Core\Inc\control_task.h</FilePath>
+            </File>
+            <File>
+              <FileName>keypad_task.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\Core\Inc\keypad_task.h</FilePath>
+            </File>
+            <File>
+              <FileName>lcd_task.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\Core\Inc\lcd_task.h</FilePath>
+            </File>
+            <File>
+              <FileName>sensor_task.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\Core\Inc\sensor_task.h</FilePath>
+            </File>
+            <File>
+              <FileName>task_test.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\Core\Inc\task_test.h</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>

@@ -16,12 +16,14 @@ typedef enum
 /* 2. Alarm flags */
 typedef enum
 {
-    ALARM_NONE         = 0U,
-    ALARM_TEMP_HIGH    = (1U << 0),
-    ALARM_TEMP_LOW     = (1U << 1),
-    ALARM_HUMID_HIGH   = (1U << 2),
-    ALARM_HUMID_LOW    = (1U << 3),
-    ALARM_SENSOR_FAULT = (1U << 4)
+    ALARM_NONE        			  = 0U,
+    ALARM_TEMP_HIGH    				= (1U << 0),
+    ALARM_TEMP_LOW            = (1U << 1),
+    ALARM_HUMID_HIGH          = (1U << 2),
+    ALARM_HUMID_LOW           = (1U << 3),
+		ALARM_HUMID_TEMP_HIGH     = (1U << 4),
+		ALARM_HUMID_TEMP_LOW      = (1U << 5),
+    ALARM_SENSOR_FAULT        = (1U << 6)
 } AlarmFlags_t;
 
 /* 3. Shared sensor data - mutex_data */
@@ -49,7 +51,9 @@ typedef struct
     bool fan_on;
     bool humidifier_on;
     bool buzzer_on;
-
+		bool Temp_warning_led;
+		bool Humid_warning_led;
+		
     /* Alarm information */
     uint32_t alarm_flags;
 } SystemStatus_t;

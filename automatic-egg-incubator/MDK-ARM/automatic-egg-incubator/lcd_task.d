@@ -1,7 +1,11 @@
 automatic-egg-incubator\lcd_task.o: ..\Core\Src\lcd_task.c
 automatic-egg-incubator\lcd_task.o: ../Core/Inc/lcd_task.h
-automatic-egg-incubator\lcd_task.o: ../Core/Inc/task_test.h
+automatic-egg-incubator\lcd_task.o: ../Core/Inc/app_tasks.h
+automatic-egg-incubator\lcd_task.o: E:\KELI_V5\ARM\ARMCC\Bin\..\include\stdbool.h
+automatic-egg-incubator\lcd_task.o: ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.h
 automatic-egg-incubator\lcd_task.o: E:\KELI_V5\ARM\ARMCC\Bin\..\include\stdint.h
+automatic-egg-incubator\lcd_task.o: E:\KELI_V5\ARM\ARMCC\Bin\..\include\stddef.h
+automatic-egg-incubator\lcd_task.o: ../Core/Inc/app_types.h
 automatic-egg-incubator\lcd_task.o: ..\MyDrivers\Inc\lcd_i2c.h
 automatic-egg-incubator\lcd_task.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal.h
 automatic-egg-incubator\lcd_task.o: ../Core/Inc/stm32f1xx_hal_conf.h
@@ -16,7 +20,6 @@ automatic-egg-incubator\lcd_task.o: ../Drivers/CMSIS/Include/cmsis_armcc.h
 automatic-egg-incubator\lcd_task.o: ../Drivers/CMSIS/Device/ST/STM32F1xx/Include/system_stm32f1xx.h
 automatic-egg-incubator\lcd_task.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal.h
 automatic-egg-incubator\lcd_task.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h
-automatic-egg-incubator\lcd_task.o: E:\KELI_V5\ARM\ARMCC\Bin\..\include\stddef.h
 automatic-egg-incubator\lcd_task.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_rcc_ex.h
 automatic-egg-incubator\lcd_task.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_gpio.h
 automatic-egg-incubator\lcd_task.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_gpio_ex.h
@@ -30,4 +33,5 @@ automatic-egg-incubator\lcd_task.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1x
 automatic-egg-incubator\lcd_task.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_pwr.h
 automatic-egg-incubator\lcd_task.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_tim.h
 automatic-egg-incubator\lcd_task.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_tim_ex.h
-automatic-egg-incubator\lcd_task.o: ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.h
+automatic-egg-incubator\lcd_task.o: E:\KELI_V5\ARM\ARMCC\Bin\..\include\stdio.h
+automatic-egg-incubator\lcd_task.o: E:\KELI_V5\ARM\ARMCC\Bin\..\include\string.h

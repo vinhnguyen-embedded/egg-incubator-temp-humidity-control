@@ -131,7 +131,7 @@ int main(void)
 	if (!App_Tasks_Init())
     {
         Error_Handler();
-    }
+    } 
   /* USER CODE END RTOS_THREADS */
 	
   /* Start scheduler */

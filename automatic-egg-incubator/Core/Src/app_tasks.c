@@ -24,6 +24,8 @@ SystemStatus_t status = {
     .fan_on = false,
     .humidifier_on = false,
     .buzzer_on = false,
+		.Temp_warning_led = false,
+		.Humid_warning_led = false,
     .alarm_flags = ALARM_NONE
 };
 
