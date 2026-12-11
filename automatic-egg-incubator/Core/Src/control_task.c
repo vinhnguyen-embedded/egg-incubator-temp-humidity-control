@@ -21,13 +21,12 @@ static Buzzer_t buzzer = {
 
 #define AUTO_HEATER_DUTY        70U
 #define MANUAL_HEATER_DUTY      50U
-#define STABILIZATION_TIME_S    30U
+#define STARTUP_TIMEOUT_S 			30U
 #define SENSOR_MAX_AGE_S         5U
 
 /* Initial stabilization */
-static bool system_stabilized = false;
-static bool stabilization_counting = false;
-static uint32_t stabilization_start_tick = 0U;
+static bool startup_complete = false;
+static uint32_t startup_tick = 0U;
 // use to wait for first temp and hum control
 
 /*private function */
@@ -41,14 +40,10 @@ static void Control_RunAuto(SystemStatus_t *sys, SensorData_t sensor);
 static bool Control_IsSensorUsable(SensorData_t sensor);
 
 // Use to check the first run of the system
-static void Control_CheckStabilization(
-    const SystemStatus_t *sys,
-    SensorData_t sensor,
-    bool critical);
+static void Control_CheckStartupTimeout(void);
 		
 // Buzzer control
 static void Control_UpdateBuzzer(SystemStatus_t *sys, bool critical);
-
 static uint32_t Check_ExceedRange(
     float temp,
     float hum,
@@ -70,8 +65,9 @@ void ControlTask(void *argument)
     Command_t cmd = {
         .type = CMD_SET_MODE
     };
-
-
+		/*Start count for waiting first system's temp and humid stable */
+		startup_tick = osKernelGetTickCount();	
+		
     for (;;)
     {
         /* 1. Read current system status */
@@ -113,10 +109,10 @@ void ControlTask(void *argument)
         Control_UpdateAlarmFlags(&status_local, sensor_local);
 
         /* Check initial stabilization */
-        Control_CheckStabilization(&status_local, sensor_local, critical);
+        Control_CheckStartupTimeout();
 
         /* Update Buzzer FSM */
-        Control_UpdateBuzzer(&status_local, critical);
+        Control_UpdateBuzzer(&status_local, critical && startup_complete);
 
         /* Apply hardware outputs */
         Control_ApplyOutputs(status_local);
@@ -439,69 +435,19 @@ static void Control_UpdateAlarmFlags(SystemStatus_t *sys, SensorData_t sensor)
     }
 }
 
-static void Control_CheckStabilization(
-    const SystemStatus_t *sys,
-    SensorData_t sensor,
-    bool critical)
+static void Control_CheckStartupTimeout(void)
 {
-    if (sys == NULL)
+    if (startup_complete)
     {
-        return;
-    }
-
-    /* 1. Already stabilized */
-    if (system_stabilized)
-    {
-        return;
-    }
-
-    /* 2. Only count during valid AUTO operation */
-    if (sys->mode != SYSTEM_MODE_AUTO ||
-        critical ||
-        !Control_IsSensorUsable(sensor))
-    {
-        stabilization_counting = false;
-        return;
-    }
-
-    /* 3. Check stabilization range */
-    bool temp_stable =
-        (sensor.temperature >=
-            sys->temp_setpoint - sys->temp_fluctuation) &&
-        (sensor.temperature <=
-            sys->temp_setpoint + sys->temp_fluctuation);
-
-    bool humid_stable =
-        (sensor.humidity >=
-            sys->humid_setpoint - sys->humid_fluctuation) &&
-        (sensor.humidity <=
-            sys->humid_setpoint + sys->humid_fluctuation);
-
-    /* 4. Reset counting if either condition is not satisfied */
-    if (!temp_stable || !humid_stable)
-    {
-        stabilization_counting = false;
         return;
     }
 
     uint32_t current_tick = osKernelGetTickCount();
+    uint32_t timeout = STARTUP_TIMEOUT_S * osKernelGetTickFreq();
 
-    /* 5. Start stabilization timer */
-    if (!stabilization_counting)
+    if ((uint32_t)(current_tick - startup_tick) >= timeout)
     {
-        stabilization_start_tick = current_tick;
-        stabilization_counting = true;
-        return;
-    }
-
-    /* 6. Check stabilization duration */
-    uint32_t timeout = STABILIZATION_TIME_S * osKernelGetTickFreq();
-
-    if ((uint32_t)(current_tick - stabilization_start_tick)
-        >= timeout)
-    {
-        system_stabilized = true;
-        stabilization_counting = false;
+        startup_complete = true;
     }
 }
 
