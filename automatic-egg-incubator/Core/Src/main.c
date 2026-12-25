@@ -23,6 +23,9 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "app_tasks.h"
+#include "actuator.h"
+#include "PTC.h"
+#include "buzzer.h"
 /* USER CODE END Includes */
 /* Private typedef -----------------------------------------------------------*/
 /* USER CODE BEGIN PTD */
@@ -101,6 +104,12 @@ int main(void)
   MX_TIM1_Init();
   MX_TIM3_Init();
   /* USER CODE BEGIN 2 */
+	Actuator_Init();
+	PTC_Init();
+	PTC_SetFrequency(1000);
+	Buzzer_SetFrequency(2000);
+	Buzzer_Init();
+/* USER CODE END 2 */
   /* USER CODE END 2 */
 
   /* Init scheduler */

@@ -506,11 +506,6 @@
               <FileType>5</FileType>
               <FilePath>..\Core\Inc\sensor_task.h</FilePath>
             </File>
-            <File>
-              <FileName>task_test.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>..\Core\Inc\task_test.h</FilePath>
-            </File>
           </Files>
         </Group>
         <Group>

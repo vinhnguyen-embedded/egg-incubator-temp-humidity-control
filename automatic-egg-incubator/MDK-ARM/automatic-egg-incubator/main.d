@@ -40,3 +40,6 @@ automatic-egg-incubator\main.o: ../Middlewares/Third_Party/FreeRTOS/Source/inclu
 automatic-egg-incubator\main.o: ../Core/Inc/app_tasks.h
 automatic-egg-incubator\main.o: E:\KELI_V5\ARM\ARMCC\Bin\..\include\stdbool.h
 automatic-egg-incubator\main.o: ../Core/Inc/app_types.h
+automatic-egg-incubator\main.o: ..\MyDrivers\Inc\actuator.h
+automatic-egg-incubator\main.o: ..\MyDrivers\Inc\PTC.h
+automatic-egg-incubator\main.o: ..\MyDrivers\Inc\buzzer.h

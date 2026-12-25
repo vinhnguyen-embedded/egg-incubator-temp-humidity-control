@@ -21,8 +21,8 @@ static Buzzer_t buzzer = {
 
 #define AUTO_HEATER_DUTY        70U
 #define MANUAL_HEATER_DUTY      50U
-#define STARTUP_TIMEOUT_S 			30U
-#define SENSOR_MAX_AGE_S         5U
+#define STARTUP_TIMEOUT_S 			5U
+#define SENSOR_MAX_AGE_S        5U
 
 /* Initial stabilization */
 static bool startup_complete = false;
@@ -277,7 +277,6 @@ static bool Control_CheckSafety(
     if (alarm & ALARM_TEMP_HIGH)
     {
         sys->mode = SYSTEM_MODE_AUTO;
-
         sys->heater_pwm = 0U;
         sys->humidifier_on = false;
         sys->fan_on = true;
